@@ -1,33 +1,18 @@
-C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tb_tang_hiper.sv {0 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tb_tang_hiper.sv
+C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tb_tang_hiper.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tb_tang_hiper.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-** Error: (vlog-13069) C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tb_tang_hiper.sv(4): near "ns": syntax error, unexpected IDENTIFIER, expecting ';' or ','.
+-- Compiling package tb_tang_hiper_sv_unit
+-- Importing package tg_pkg
+-- Compiling module tb_tang_hiper
 
-} {3.0 4.0} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/interface_tg.sv {0 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/interface_tg.sv
-QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
--- Compiling interface tangente_bus
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/interface_tg.sv(5): (vlog-2730) Undefined variable: 'DATA_WIDTH'.
+Top level modules:
+	tb_tang_hiper
 
-} {4.0 5.0} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/Sumador.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/Sumador.sv
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/Sumador.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/Sumador.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 -- Compiling module Sumador
 
 Top level modules:
 	Sumador
-
-} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tg_transaction.svh {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tg_transaction.svh
-QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
--- Compiling package tg_transaction_svh_unit
--- Importing package tg_pkg
-
-Top level modules:
-	--none--
-
-} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tg_pkg.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tg_pkg.sv
-QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
--- Compiling package tg_pkg
-
-Top level modules:
-	--none--
 
 } {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/multipli.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/multipli.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
@@ -36,11 +21,13 @@ QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 Top level modules:
 	multi
 
-} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/test_tang_hiper.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/test_tang_hiper.sv
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/tang_hiper.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/tang_hiper.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
--- Compiling program test_tang_hiper
+-- Compiling package tang_hiper_sv_unit
+-- Importing package tg_pkg
+-- Compiling module tang_hiper
 
 Top level modules:
-	test_tang_hiper
+	tang_hiper
 
 } {} {}}

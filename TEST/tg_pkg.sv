@@ -4,5 +4,6 @@ package tg_pkg;
   `include "tg_transaction.svh"
   //`include "tg_driver.svh"
   //`include "tg_monitor.svh"
+  `include "tg_scoreboard.svh"
 
 endpackage
