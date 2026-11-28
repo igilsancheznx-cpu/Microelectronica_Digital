@@ -2,8 +2,8 @@ import tg_pkg::*;
 interface tangente_bus (input logic clk);
     logic rst_n;
     logic we;
-    logic signed [1:-DATA_WIDTH] data_in;
-    logic signed [1:-DATA_WIDTH] tang_out;
+    logic signed [0:-DATA_WIDTH] data_in;
+    logic signed [0:-DATA_WIDTH] tang_out;
 
     clocking cb @(posedge clk); //usado por el testbench
     default input #1step output #2ns; // Muestrea entradas 1 tick después,
