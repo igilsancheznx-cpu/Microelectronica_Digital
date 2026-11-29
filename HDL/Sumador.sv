@@ -29,9 +29,9 @@ module Sumador(
     output logic signed [0:-8] resultado_suma 
     );
     
-    logic signed[2:-8] resultado_suma1;
-    logic signed[1:-8] resultado_suma1_trunc;
-    logic signed[2:-8] resultado_suma2;
+    logic signed[1:-8] resultado_suma1;
+    logic signed[0:-8] resultado_suma1_trunc;
+    logic signed[1:-8] resultado_suma2;
     
     assign resultado_suma1 = operando_1 + operando_2;
     assign resultado_suma1_trunc = resultado_suma1[0:-8];
