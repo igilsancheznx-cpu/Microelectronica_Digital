@@ -28,4 +28,26 @@ interface tanh_bus (input logic clk);
       clocking cb
     );
 
+
+//Aserciones Concurrentes
+
+// Test ID 4: Señalización de dato válido (latencia de 1 ciclo tras we)
+    property p_latencia_datavalid;
+        @(posedge clk) disable iff (!rst_n)
+        we |-> ##1 DataValid;
+    endproperty
+
+    assert_latencia: assert property (p_latencia_datavalid)
+        else $error("[SVA ERROR] @%0t: DataValid no se activo 1 ciclo despues de we.", $time);
+
+    // Test ID 3: Señal de reset (salidas a 0 mientras rst_n == 0)
+    property p_reset_salidas;
+        @(posedge clk)
+        (!rst_n) |-> (tang_out == '0 && DataValid == 1'b0);
+    endproperty
+
+    assert_reset: assert property (p_reset_salidas)
+        else $error("[SVA ERROR] @%0t: Salidas distintas de 0 durante el reset.", $time);
+
+
 endinterface
