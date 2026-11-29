@@ -30,7 +30,6 @@ localparam logic signed [0:-COEF_WIDTH] A5 = 8'sb0_0010001; //  17/128 =  0,1328
 // Sincronizar el dato de entrada con el reloj
 always_ff @(posedge tgif.clk, negedge tgif.rst_n)
 begin
-
     if (~tgif.rst_n) begin
         x <= '0;
     end else begin
