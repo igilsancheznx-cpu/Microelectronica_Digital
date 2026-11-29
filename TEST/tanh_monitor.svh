@@ -22,35 +22,35 @@ import tanh_pkg::*;
 class Monitor #(parameter int LATENCY = 2);
 
     virtual tanh_bus.test vif; //Cambiar tanh_if segun el nombre del archivo de la clase interface y despues del punto por el modport
-    mailbox #(tanh_transaction) mon2scb; //Buzon hacia la clase Scoreboard
+    mailbox #(tanh_transaction) mn2sb; //Buzon hacia la clase Scoreboard
+    tanh_transaction observed_tr;
+    event mon2scb_done;
     
     //Constructor
-    function new(virtual tanh_bus.test memif, mailbox #(tanh_transaction) monitor_to_scb); //Conectar con enlace fisica al circuito (Cambiat test vif)
-        this.vif = memif; //Conecta el bus con monitor
-        this.mon2scb = monitor_to_scb;
+    function new(virtual tanh_bus tanh_if, mailbox #(tanh_transaction) mbx, event mon2scb_done); //Conectar con enlace fisica al circuito (Cambiat test vif)
+        this.vif = tanh_if;                 //Conecta el bus con monitor
+        this.mn2sb = mbx;
+        this.mon2scb_done = mon2scb_done;
     endfunction
     
     task run();
-        tanh_transaction dato_leido;
         wait(vif.rst_n == 1'b1); //Esperar reset inicial
         
         forever begin
         @(vif.cb);
         
         if (vif.we == 1'b1 && vif.rst_n == 1'b1) begin
-            dato_leido = new();//Crear siempre objeto nuevo para no pisar el anterior
-            dato_leido.data_in = vif.data_in;
-        
+            observed_tr = new();
+            observed_tr.data_in = vif.data_in;
+            observed_tr.we = vif.we;
             repeat(LATENCY)@(vif.cb); //Hay 2 registros por lo que hay que esperar hasta que llegue el resultado
-            
-            dato_leido.tang_out = vif.cb.tang_out;
-            
-            mon2scb.put(dato_leido); //Envia el dato leido de la salida del circuito y el de entrada
-            
-            
+            observed_tr.tang_out = vif.cb.tang_out;
+            observed_tr.DataValid = vif.cb.DataValid;
+            mn2sb.put(observed_tr); //Envia el dato leido de la salida del circuito y el de entrada
+            $display("[MONITOR] @%0t: Transferencia enviada al SCB: data_in = %h, tang_out = %h", $time, observed_tr.data_in, observed_tr.tang_out);
+            @mon2scb_done;
         end
-            
-    end
+        end
     endtask
     
 endclass: Monitor

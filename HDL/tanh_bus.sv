@@ -12,7 +12,7 @@ interface tanh_bus (input logic clk);
     //Señales tb -> DUT; tb escribe
       output rst_n, we, data_in;
     //Señales DUT -> tb; tb lee
-      input tang_out;
+      input DataValid, tang_out;
     endclocking
 
     modport tg( //main bus to calculate tangent
@@ -22,6 +22,9 @@ interface tanh_bus (input logic clk);
 
     modport test( //testbench: driver y monitor
       input clk,
+      input rst_n,
+      input we,
+      input data_in,
       clocking cb
     );
 
