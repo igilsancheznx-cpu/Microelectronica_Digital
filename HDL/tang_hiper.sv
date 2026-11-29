@@ -50,7 +50,7 @@ begin
     end
 end
 
-// OPERACION: cinco multiplicadores y dos sumadores 
+// OPERACION: cinco multiplicadores de dos entradas y un sumador de tres entradas 
 // Combinacional
 
 // Calcular el tiempo que tardaremos en realizar operacion -- Restricion del ciclo de reloj
