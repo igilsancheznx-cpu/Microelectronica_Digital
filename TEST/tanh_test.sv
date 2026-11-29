@@ -16,6 +16,23 @@ event mon2scb_done;
 localparam int NUM_DATOS = 50; // Numeros aleatorios a enviar
 localparam int HUECO     = 2;  // Ciclos libres entre datos, los necesita el monitor
 
+// Fase 1: fuera de rango, limites, cercanos a 0, conflictivos y cambio brusco
+int dirigidos[] = '{-256, 255, -201, 201, 0, -1, 1, -15, 15, -16, 16, -201, 201};
+
+// Envia un valor concreto (sin randomize no se aplica la restriccion de rango)
+task enviar(int x);
+    tr.data_in = x;
+    drv.run(tr);
+    repeat (HUECO) @(tanh_if.cb);
+endtask
+
+// Cambia de fase cuando ya han salido los datos de la anterior
+task cambiar_fase(fase_t f, bit comprobar);
+    repeat (5) @(tanh_if.cb);
+    scb.fase      = f;
+    scb.comprobar = comprobar;
+endtask
+
 initial begin
     mon2scb = new(); // Mailbox para comunicar monitor y scoreboard
 
@@ -41,20 +58,33 @@ initial begin
     tr.we.rand_mode(0);
     tr.we = 1'b1;
 
-    // Enviar los datos aleatorios
+    // FASE 1: valores dirigidos (sin comprobar)
+    cambiar_fase(DIRIGIDO, 0);
+    foreach (dirigidos[i]) enviar(dirigidos[i]);
+
+    // FASE 2: datos aleatorios (sin comprobar)
+    cambiar_fase(ALEATORIO, 0);
     for (int i = 0; i < NUM_DATOS; i++) begin
         if (!tr.randomize()) $fatal(1, "[TEST] Fallo al aleatorizar el dato %0d", i);
         drv.run(tr);
         repeat (HUECO) @(tanh_if.cb);
     end
 
+    // FASE 3: datos del fichero, los comprueba el scoreboard
+    cambiar_fase(FICHERO, 1);
+    foreach (scb.expected_tbl[x]) enviar(x);
+
     // Esperar a que salgan los ultimos resultados
     repeat (5) @(tanh_if.cb);
 
     // Finalizar simulacion
     scb.report();
-    if (scb.checks != NUM_DATOS) begin
-        $error("[TEST] Enviados %0d datos, pero solo se han comprobado %0d", NUM_DATOS, scb.checks);
+    scb.cov.report();
+    if (scb.checks != scb.expected_tbl.num()) begin
+        $error("[TEST] El fichero tiene %0d datos, pero se han comprobado %0d", scb.expected_tbl.num(), scb.checks);
+    end
+    if (scb.recibidos != $size(dirigidos) + NUM_DATOS + scb.expected_tbl.num()) begin
+        $error("[TEST] Enviados %0d datos, pero se han recibido %0d", $size(dirigidos) + NUM_DATOS + scb.expected_tbl.num(), scb.recibidos);
     end
     $stop;
 end

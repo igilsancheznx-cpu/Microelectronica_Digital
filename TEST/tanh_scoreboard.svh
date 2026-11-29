@@ -16,6 +16,12 @@ class scoreboard;
     mailbox #(tanh_transaction) mon2scb; // Recibe transacciones del Monitor
     event  mon2scb_done;            // Avisa de que la transaccion se ha comprobado
 
+    // Control por fases, lo modifica el test
+    fase_t fase      = DIRIGIDO; // Fase actual
+    bit    comprobar = 0;        // 1: compara con la tabla, 0: solo cobertura
+    int    recibidos = 0;        // Datos recibidos, se comprueben o no
+    tanh_coverage cov;
+
     int errors = 0;  // Contador de errores
     int checks = 0;  // Contador de comprobaciones
     int TOL    = 2;  // Tolerancia en LSB (truncado de los multiplicadores y coeficientes redondeados)
@@ -23,6 +29,7 @@ class scoreboard;
     function new(mailbox #(tanh_transaction) mbx_from_monitor, event mon2scb_done, string csv_file = "TEST/tanh_ref.csv");
         this.mon2scb      = mbx_from_monitor;
         this.mon2scb_done = mon2scb_done;
+        cov = new();
         load_csv(csv_file);
     endfunction
 
@@ -56,7 +63,13 @@ class scoreboard;
             x   = int'(tr_observed.data_in);   // entrada aplicada (con signo)
             got = int'(tr_observed.tang_out); // salida observada en el DUT
 
-            if (!expected_tbl.exists(x)) begin
+            // Todos los datos cuentan para la cobertura
+            recibidos++;
+            cov.muestrear(fase, x);
+
+            if (!comprobar) begin
+                $display("[SCB] @%0t: %s  x=%0d  tang_out=%0d (sin comprobar)", $time, fase.name(), x, tr_observed.tang_out);
+            end else if (!expected_tbl.exists(x)) begin
                 $warning("[SCB] @%0t: Entrada x=%0d (%f) no esta en la tabla de referencia", $time, x, real'(x) / 256.0);
             end else begin
                 exp_v = expected_tbl[x];
