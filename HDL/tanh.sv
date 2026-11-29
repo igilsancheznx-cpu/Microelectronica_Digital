@@ -27,6 +27,8 @@ logic signed [0:-DATA_WIDTH] x5;
 localparam logic signed [0:-COEF_WIDTH] A3 = 8'sb1_1010101; // -43/128 = -0,3359 (~ -1/3)
 localparam logic signed [0:-COEF_WIDTH] A5 = 8'sb0_0010001; //  17/128 =  0,1328 (~ 2/15)
 
+logic en_out;
+
 // Sincronizar el dato de entrada con el reloj
 always_ff @(posedge tanh_if.clk, negedge tanh_if.rst_n)
 begin
