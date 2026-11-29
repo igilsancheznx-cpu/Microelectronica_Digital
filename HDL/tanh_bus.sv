@@ -1,12 +1,12 @@
-import tg_pkg::*;
-interface tangente_bus (input logic clk);
+import tanh_pkg::*;
+interface tanh_bus (input logic clk);
     logic rst_n;
     logic we;
     logic signed [0:-DATA_WIDTH] data_in;
     logic signed [0:-DATA_WIDTH] tang_out;
 
     clocking cb @(posedge clk); //usado por el testbench
-    default input #1step output #2ns; // Lee el valor 1 tick después,
+    default input #1step output #2ns; // Muestrea entradas 1 tick después,
                                       //conduce salidas 2ns despues
     //Señales tb -> DUT; tb escribe
       output rst_n, we, data_in;
@@ -20,6 +20,7 @@ interface tangente_bus (input logic clk);
     );
 
     modport test( //testbench: driver y monitor
+      input clk,
       clocking cb
     );
 

@@ -9,9 +9,9 @@
 //              salida se registra en otro flip-flop, sincronizada con el flanco de
 //              subida de clk. El reset (rst_n) es asincrono y activo a nivel bajo.
 //////////////////////////////////////////////////////////////////////////////////
-import tg_pkg::*;
-module tang_hiper (
-    tangente_bus.tg tgif
+import tanh_pkg::*;
+module tanh (
+    tanh_bus.tg tanh_if
 );
 
 logic signed [0:-DATA_WIDTH] x; //Entrada y entrada al sumador
@@ -28,25 +28,26 @@ localparam logic signed [0:-COEF_WIDTH] A3 = 8'sb1_1010101; // -43/128 = -0,3359
 localparam logic signed [0:-COEF_WIDTH] A5 = 8'sb0_0010001; //  17/128 =  0,1328 (~ 2/15)
 
 // Sincronizar el dato de entrada con el reloj
-always_ff @(posedge tgif.clk, negedge tgif.rst_n)
+always_ff @(posedge tanh_if.clk, negedge tanh_if.rst_n)
 begin
-    if (~tgif.rst_n) begin
+
+    if (~tanh_if.rst_n) begin
         x <= '0;
     end else begin
-        if (tgif.we) begin
-            x <= tgif.data_in;
+        if (tanh_if.we) begin
+            x <= tanh_if.data_in;
         end
     end
 end
 
 // Sincronizar la salida de la operacion con rising clk
-always_ff @(posedge tgif.clk, negedge tgif.rst_n)
+always_ff @(posedge tanh_if.clk, negedge tanh_if.rst_n)
 begin
 
-    if (~tgif.rst_n) begin
-        tgif.tang_out <= '0;
+    if (~tanh_if.rst_n) begin
+        tanh_if.tang_out <= '0;
     end else begin
-        tgif.tang_out <= aux_out;
+        tanh_if.tang_out <= aux_out;
     end
 end
 

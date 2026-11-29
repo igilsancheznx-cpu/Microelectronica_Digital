@@ -1,13 +1,14 @@
-class driver;
-  virtual tangente_bus.test vif;          // apunta a la interfaz física
+import tanh_pkg::*;
+class tanh_driver;
+  virtual interface tanh_bus.test vif;          // apunta a la interfaz física
   
   int unsigned gap = 0;             // ciclos de espera tras cada dato
 
-  function new(virtual tangente_bus.test vif);
-    this.vif     = vif;  // vif apunta a la interfaz física
+  function new(virtual tanh_bus tanh_if);
+    this.vif = tanh_if;             // vif apunta a la interfaz física
   endfunction
 
-  task run(tg_transaction tr);
+  task run(tanh_transaction tr);
     if (tr == null) begin
       $error("no se apunta a ningun handle");
       return;
@@ -16,11 +17,10 @@ class driver;
 
     $display("");
     $display("[Driver] @%0t: we = %d, data_in = %h", $time, tr.we, tr.data_in);
-    vif.cb.data_in <= tr.rand_x;
-    vif.cb.we <= 1'b1;
-    drv2mon.put(tr);            // el test crea un 'new' por dato, no hace falta copiar
+    vif.cb.data_in <= tr.data_in;
+    vif.cb.we <= tr.we;
     @(vif.cb);
     vif.cb.we <= 1'b0;          // pulso de exactamente 1 ciclo
     repeat (gap) @(vif.cb);     // hueco hasta el siguiente dato
   endtask
-endclass: driver
+endclass: tanh_driver

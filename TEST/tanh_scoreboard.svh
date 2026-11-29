@@ -7,20 +7,20 @@
 // Se admite ';' o ',' como separador. Las lineas que no se puedan leer
 // (cabecera, lineas vacias) se ignoran.
 // La ruta del fichero es relativa al directorio de trabajo de QuestaSim (carpeta del .mpf).
-
+import tanh_pkg::*;
 class scoreboard;
     // Tabla de referencia: clave = entrada x (entero Q1.8), valor = tanh esperado (entero)
     int expected_tbl [int];
 
     // Comunicacion con otras clases
-    mailbox #(tg_transaction) mon2scb; // Recibe transacciones del Monitor
+    mailbox #(tanh_transaction) mon2scb; // Recibe transacciones del Monitor
     event  mon2scb_done;            // Avisa de que la transaccion se ha comprobado
 
     int errors = 0;  // Contador de errores
     int checks = 0;  // Contador de comprobaciones
     int TOL    = 2;  // Tolerancia en LSB (truncado de los multiplicadores y coeficientes redondeados)
 
-    function new(mailbox #(tg_transaction) mbx_from_monitor, event mon2scb_done, string csv_file = "TEST/tanh_ref.csv");
+    function new(mailbox #(tanh_transaction) mbx_from_monitor, event mon2scb_done, string csv_file = "TEST/tanh_ref.csv");
         this.mon2scb      = mbx_from_monitor;
         this.mon2scb_done = mon2scb_done;
         load_csv(csv_file);
@@ -48,12 +48,12 @@ class scoreboard;
 
     // Comprueba cada transaccion recibida del monitor
     task verify();
-        tg_transaction tr_observed;
+        tanh_transaction tr_observed;
         int x, got, exp_v, diff;
         forever begin
             // Espera a que el Monitor envie una transaccion (entrada + salida emparejadas)
             mon2scb.get(tr_observed);
-            x   = int'(tr_observed.rand_x);   // entrada aplicada (con signo)
+            x   = int'(tr_observed.data_in);   // entrada aplicada (con signo)
             got = int'(tr_observed.tang_out); // salida observada en el DUT
 
             if (!expected_tbl.exists(x)) begin
