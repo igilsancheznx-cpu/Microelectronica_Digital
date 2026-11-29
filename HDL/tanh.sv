@@ -43,16 +43,26 @@ end
 // Sincronizar la salida de la operacion con rising clk
 always_ff @(posedge tanh_if.clk, negedge tanh_if.rst_n)
 begin
-
     if (~tanh_if.rst_n) begin
-        tanh_if.tang_out <= '0;
+        en_out            <= 1'b0;
+        tanh_if.DataValid <= 1'b0;
     end else begin
-        if (tanh_if.DataValid) begin
-            tanh_if.tang_out <= aux_out;
-        end    
+        en_out            <= tanh_if.we;   // en_out recibe lo que valía 'we' antes del flanco
+        tanh_if.DataValid <= en_out;       // DataValid recibe lo que valía 'en_out' ANTES del flanco
     end
 end
 
+always_ff @(posedge tanh_if.clk, negedge tanh_if.rst_n)
+begin
+    if (~tanh_if.rst_n) begin
+        tanh_if.tang_out <= '0;
+    end else begin
+        if (en_out) begin                  // CAMBIO
+            tanh_if.tang_out <= aux_out;
+        end
+    end
+
+    
 // OPERACION: cinco multiplicadores de dos entradas y un sumador de tres entradas 
 // Combinacional
 
