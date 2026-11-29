@@ -1,4 +1,12 @@
-C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_test.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_test.sv
+C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_driver.svh {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_driver.svh
+QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
+-- Compiling package tanh_driver_svh_unit
+-- Importing package tanh_pkg
+
+Top level modules:
+	--none--
+
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_test.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_test.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 -- Compiling package tanh_test_sv_unit
 -- Importing package tanh_pkg
@@ -7,32 +15,21 @@ QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 Top level modules:
 	tanh_test
 
-} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh {0 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh(16): (vlog-2730) Undefined variable: 'tanh_transaction'.
-** Error: (vlog-13069) C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh(51): near ";": syntax error, unexpected ';', expecting '('.
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh(53): Illegal declaration after the statement near line '51'.  Declarations must precede statements.  Look for stray semicolons.
-** Error: (vlog-13069) C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh(74): near "end": syntax error, unexpected end.
-** Error: (vlog-13069) C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_scoreboard.svh(85): near "endfunction": syntax error, unexpected endfunction, expecting endtask.
-
-} {3.0 8.0} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh {0 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh
-QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh(24): (vlog-2730) Undefined variable: 'tanh_transaction'.
-** Error: (vlog-13069) C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh(33): near ";": syntax error, unexpected ';', expecting '('.
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh(40): (vlog-2730) Undefined variable: 'dato_leido'.
-
-} {3.0 6.0} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_driver.svh {0 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_driver.svh
-QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_driver.svh(10): (vlog-2400) Identifier ('tanh_transaction') found where a type or type identifier is required.
-
-} {3.0 4.0} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/tanh.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/tanh.sv
-QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
--- Compiling package tanh_sv_unit
+-- Compiling package tanh_scoreboard_svh_unit
 -- Importing package tanh_pkg
--- Compiling module tanh
 
 Top level modules:
-	tanh
+	--none--
+
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_monitor.svh
+QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
+-- Compiling package tanh_monitor_svh_unit
+-- Importing package tanh_pkg
+
+Top level modules:
+	--none--
 
 } {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/Sumador.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/Sumador.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
@@ -40,6 +37,22 @@ QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 
 Top level modules:
 	Sumador
+
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/tanh_bus.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/tanh_bus.sv
+QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
+-- Compiling package tanh_bus_sv_unit
+-- Importing package tanh_pkg
+-- Compiling interface tanh_bus
+
+Top level modules:
+	--none--
+
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_pkg.sv {1 {vlog -work work -vopt -sv -stats=none {C:\Users\jucho\Documents\MASTER\MICROELECTRONICA_DIGITAL\LAB_MICRO_DIGITAL\TEST\tanh_pkg.sv}
+QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
+-- Compiling package tanh_pkg
+
+Top level modules:
+	--none--
 
 } {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_tb.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_tb.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
@@ -50,11 +63,15 @@ QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 Top level modules:
 	tanh_tb
 
-} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_transaction.svh {0 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_transaction.svh
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_transaction.svh {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_transaction.svh
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
-** Error: C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/TEST/tanh_transaction.svh(6): (vlog-2730) Undefined variable: 'DATA_WIDTH'.
+-- Compiling package tanh_transaction_svh_unit
+-- Importing package tanh_pkg
 
-} {3.0 4.0} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/multipli.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/multipli.sv
+Top level modules:
+	--none--
+
+} {} {}} C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/multipli.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL/HDL/multipli.sv
 QuestaSim-64 vlog 2024.1 Compiler 2024.02 Feb  1 2024
 -- Compiling module multi
 

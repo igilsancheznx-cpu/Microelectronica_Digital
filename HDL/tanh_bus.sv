@@ -17,7 +17,7 @@ interface tanh_bus (input logic clk);
 
     modport tg( //main bus to calculate tangent
       input clk, rst_n, we, data_in,
-      output tang_out, DataValid,
+      output tang_out, DataValid
     );
 
     modport test( //testbench: driver y monitor
