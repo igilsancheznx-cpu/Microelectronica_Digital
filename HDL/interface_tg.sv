@@ -2,6 +2,7 @@ import tg_pkg::*;
 interface tangente_bus (input logic clk);
     logic rst_n;
     logic we;
+    logic DataValid;
     logic signed [0:-DATA_WIDTH] data_in;
     logic signed [0:-DATA_WIDTH] tang_out;
 
@@ -15,7 +16,7 @@ interface tangente_bus (input logic clk);
     endclocking
 
     modport tg( //main bus to calculate tangent
-      input clk, rst_n, we, data_in,
+      input clk, rst_n, we, data_in, DatalValid,
       output tang_out
     );
 
