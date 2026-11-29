@@ -63,6 +63,7 @@ begin
             tanh_if.tang_out <= aux_out;
         end
     end
+end
 
     
 // OPERACION: cinco multiplicadores de dos entradas y un sumador de tres entradas 
