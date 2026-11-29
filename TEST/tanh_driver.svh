@@ -1,8 +1,6 @@
 import tanh_pkg::*;
 class tanh_driver;
   virtual interface tanh_bus.test vif;          // apunta a la interfaz física
-  
-  int unsigned gap = 0;             // ciclos de espera tras cada dato
 
   function new(virtual tanh_bus tanh_if);
     this.vif = tanh_if;             // vif apunta a la interfaz física
@@ -19,6 +17,5 @@ class tanh_driver;
     vif.cb.we <= tr.we;
     @(vif.cb);
     vif.cb.we <= 1'b0;          // pulso de exactamente 1 ciclo
-    repeat (gap) @(vif.cb);     // hueco hasta el siguiente dato
   endtask
 endclass: tanh_driver
