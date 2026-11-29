@@ -13,8 +13,6 @@ class tanh_driver;
       $error("no se apunta a ningun handle");
       return;
     end
-    $write("tiempo :", $time);  tr.display_info();
-
     $display("");
     $display("[Driver] @%0t: we = %d, data_in = %h", $time, tr.we, tr.data_in);
     vif.cb.data_in <= tr.data_in;
