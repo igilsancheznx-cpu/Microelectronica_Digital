@@ -7,7 +7,7 @@ interface tanh_bus (input logic clk);
     logic signed [0:-DATA_WIDTH] tang_out;
 
     clocking cb @(posedge clk); //usado por el testbench
-    default input #1step output #2ns; // Muestrea entradas 1 tick después,
+    default input #1step output #2ns; // Lee las entradas 1 tick después,
                                       //conduce salidas 2ns despues
     //Señales tb -> DUT; tb escribe
       output rst_n, we, data_in;
