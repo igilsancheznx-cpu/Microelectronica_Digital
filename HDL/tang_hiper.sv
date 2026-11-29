@@ -46,7 +46,9 @@ begin
     if (~tgif.rst_n) begin
         tgif.tang_out <= '0;
     end else begin
-        tgif.tang_out <= aux_out;
+        if (tgif.DataValid) begin
+            tgif.tang_out <= aux_out;
+        end    
     end
 end
 
