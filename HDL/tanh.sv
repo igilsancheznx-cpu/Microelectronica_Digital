@@ -47,11 +47,13 @@ begin
     if (~tanh_if.rst_n) begin
         tanh_if.tang_out <= '0;
     end else begin
-        tanh_if.tang_out <= aux_out;
+        if (tanh_if.DataValid) begin
+            tanh_if.tang_out <= aux_out;
+        end    
     end
 end
 
-// OPERACION: cinco multiplicadores y dos sumadores 
+// OPERACION: cinco multiplicadores de dos entradas y un sumador de tres entradas 
 // Combinacional
 
 // Calcular el tiempo que tardaremos en realizar operacion -- Restricion del ciclo de reloj
