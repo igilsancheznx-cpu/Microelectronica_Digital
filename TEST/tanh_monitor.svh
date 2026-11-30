@@ -44,7 +44,7 @@ class Monitor #(parameter int LATENCY = 2);
             observed_tr.data_in = vif.data_in;
             observed_tr.we = vif.we;
             
-            //Esperar hasta que el dato sea válido
+            //Esperar hasta que el dato sea vï¿½lido
             do begin
                 @(vif.cb);
             end while(vif.cb.DataValid != 1'b1 && vif.rst_n == 1'b1);
@@ -53,7 +53,7 @@ class Monitor #(parameter int LATENCY = 2);
                 observed_tr.tang_out = vif.cb.tang_out;
                 observed_tr.DataValid = vif.cb.DataValid;
                 mn2sb.put(observed_tr); //Envia el dato leido de la salida del circuito y el de entrada
-                $display("[MONITOR] @%0t: Transferencia enviada al SCB: data_in = %h, tang_out = %h", $time, observed_tr.data_in, observed_tr.tang_out);
+                $display("[MONITOR] @%0t: Transferencia enviada al SCB: data_in = %f, tang_out = %f", $time, real'(observed_tr.data_in) / 256.0, real'(observed_tr.tang_out) / 256.0);
                 @mon2scb_done;
             end
         end

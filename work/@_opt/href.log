@@ -1,0 +1,11 @@
+BEGIN 3:tanh_bus:fast__2:work
+    clk :  1:tanh:fast:work
+    rst_n :  1:tanh_tb:fast:work 1:tanh:fast:work
+    tang_out :  1:tanh_tb:fast:work 1:tanh:fast:work
+    data_in :  1:tanh_tb:fast:work 1:tanh:fast:work
+    we :  1:tanh_tb:fast:work 1:tanh:fast:work
+    DataValid :  1:tanh_tb:fast:work 1:tanh:fast:work
+END 
+BEGIN 1:tanh_test:fast:work
+    mon :  1:tanh_test:fast:work
+END 

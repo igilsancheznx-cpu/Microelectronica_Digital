@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 import tanh_pkg::*;
 class tanh_driver;
   virtual interface tanh_bus.test vif;          // apunta a la interfaz física
@@ -12,7 +13,7 @@ class tanh_driver;
       return;
     end
     $display("");
-    $display("[Driver] @%0t: we = %d, data_in = %h", $time, tr.we, tr.data_in);
+    $display("[Driver] @%0t: we = %d, data_in = %f", $time, tr.we, real'(tr.data_in) / 256.0);
     vif.cb.data_in <= tr.data_in;
     vif.cb.we <= tr.we;
     @(vif.cb);

@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Module Name: tang_hiper
 // Description: Modulo principal (top) que aproxima la tangente hiperbolica en

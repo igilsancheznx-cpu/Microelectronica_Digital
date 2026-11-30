@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 import tanh_pkg::*;
 interface tanh_bus (input logic clk);
     logic rst_n;

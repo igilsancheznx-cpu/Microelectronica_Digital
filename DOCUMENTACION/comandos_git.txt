@@ -1,0 +1,37 @@
+COMANDOS: commit en test-tres-fases y cambio a main
+(ejecutados en Git Bash)
+
+0. Ir a la carpeta del proyecto
+cd /c/Users/jucho/Documents/MASTER/MICROELECTRONICA_DIGITAL/LAB_MICRO_DIGITAL
+
+1. Comprobaciones previas (no modifican nada)
+git branch -avv
+git status --short
+git stash list
+cat .gitignore
+git diff --stat
+git diff HEAD -- TEST | grep '^[+-]' | wc -l
+git diff --stat main HEAD | tail -30
+git worktree list
+tasklist | grep -i -E "vsim|questa|vish"
+git diff Tangente_hiperbolica_Digital.mpf | grep '^[+-]' | cut -c1-120 | head -20
+ls -la DOCUMENTACION 'work/_opt__lock' work/@_opt | head -30
+
+2. Preparar solo los ficheros de TEST y revisarlos
+git add TEST/tanh_pkg.sv TEST/tanh_scoreboard.svh TEST/tanh_tb.sv TEST/tanh_test.sv
+git diff --cached --stat
+
+3. Commit (ya estabamos en test-tres-fases)
+git commit -m "Aserciones concurrentes de reset y dato valido para los dirigidos" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+
+4. Cambiar a main en local
+git switch main
+
+5. Comprobar el resultado (no modifican nada)
+git status -sb
+git log --oneline -2
+git log --oneline -2 test-tres-fases
+git show --stat --format=%an test-tres-fases
+
+NO EJECUTADO: subir el commit a GitHub
+git push origin test-tres-fases

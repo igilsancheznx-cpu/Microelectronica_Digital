@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 //////////////////////////////////////////////////////////////////////////////////
 // Module Name: multi
 // Description: Multiplicador combinacional parametrizable en punto fijo con signo.

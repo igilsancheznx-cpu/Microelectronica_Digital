@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // Scoreboard class definition
 // Compara la salida del DUT (tang_out) con el valor esperado de tanh(x) leido de
 // una tabla de referencia exportada desde Excel a CSV.
@@ -9,8 +10,11 @@
 // La ruta del fichero es relativa al directorio de trabajo de QuestaSim (carpeta del .mpf).
 import tanh_pkg::*;
 class scoreboard;
-    // Tabla de referencia: clave = entrada x (entero Q1.8), valor = tanh esperado (entero)
-    int expected_tbl [int];
+    // Mismo tipo que tang_out en tanh_bus (Q1.8 con signo)
+    typedef logic signed [0:-DATA_WIDTH] tang_t;
+
+    // Tabla de referencia: clave = entrada x (entero Q1.8), valor = tanh esperado (Q1.8)
+    tang_t expected_tbl [int];
 
     // Comunicacion con otras clases
     mailbox #(tanh_transaction) mon2scb; // Recibe transacciones del Monitor
@@ -37,8 +41,11 @@ class scoreboard;
         // "x" es el valor de entrada e "y" el valor de salida
         while (!$feof(fd)) begin
             void'($fgets(line, fd));
-            if      ($sscanf(line, "%d;%d", x, y) == 2) expected_tbl[x] = y;
-            else if ($sscanf(line, "%d,%d", x, y) == 2) expected_tbl[x] = y;
+            if ($sscanf(line, "%d;%d", x, y) == 2 || $sscanf(line, "%d,%d", x, y) == 2) begin
+                // y se lee como int para detectar valores que no caben en tang_t
+                if (int'(tang_t'(y)) != y) $error("[SCB] %s: el valor %0d (x=%0d) no cabe en el formato de tang_out, se descarta", fname, y, x);
+                else                       expected_tbl[x] = tang_t'(y);
+            end
         end
         $fclose(fd);
 
@@ -49,7 +56,8 @@ class scoreboard;
     // Comprueba cada transaccion recibida del monitor
     task verify();
         tanh_transaction tr_observed;
-        int x, got, exp_v, diff;
+        int x, got, diff;
+        tang_t exp_v; // valor esperado, en el formato de tang_out
         forever begin
             // Espera a que el Monitor envie una transaccion (entrada + salida emparejadas)
             mon2scb.get(tr_observed);
@@ -57,7 +65,7 @@ class scoreboard;
             got = int'(tr_observed.tang_out); // salida observada en el DUT
 
             if (!expected_tbl.exists(x)) begin
-                $warning("[SCB] @%0t: Entrada x=%0d (%f) no esta en la tabla de referencia", $time, x, real'(x) / 256.0);
+                $display("[SCB] @%0t: Entrada x=%0d (%f) no esta en la tabla, la comprueba solo la asercion", $time, x, real'(x) / 256.0);
             end else begin
                 exp_v = expected_tbl[x];
                 diff  = (got > exp_v) ? (got - exp_v) : (exp_v - got);
@@ -77,9 +85,11 @@ class scoreboard;
     // Resumen final, llamar al acabar el test
     function void report();
         $display("[SCB] ==================================================");
-        $display("[SCB] Comprobaciones: %0d   Errores: %0d   (tolerancia = %0d LSB)",
+        $display("[SVA] Comprobaciones: %0d   Errores: %0d", checks_sva + errores_sva, errores_sva);
+        $display("[SVA] Errores de reset: %0d", errores_reset);
+        $display("[SCB] Comprobaciones con la tabla: %0d   Errores: %0d   (tolerancia = %0d LSB)",
                  checks, errors, TOL);
-        if (errors == 0) $display("[SCB] TEST SUPERADO");
+        if (errors == 0 && errores_sva == 0 && errores_reset == 0) $display("[SCB] TEST SUPERADO");
         else             $display("[SCB] TEST FALLIDO");
         $display("[SCB] ==================================================");
     endfunction
