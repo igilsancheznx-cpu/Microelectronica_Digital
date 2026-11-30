@@ -51,10 +51,10 @@ covergroup cg_num_datos;
     option.at_least = 10;
     cp_datos: coverpoint num_dato {
         bins decena_1 = {[1:25]};
-        bins decena_2 = {[26:50]};
-        bins decena_3 = {[51:60]};
-        bins decena_4 = {[61:70]};
-        bins decena_5 = {[71:75]};
+        bins decena_2 = {[26:40]};
+        bins decena_3 = {[41:50]};
+        bins decena_4 = {[51:60]};
+        bins decena_5 = {[61:70]};
     }
 endgroup
 
@@ -110,7 +110,7 @@ initial begin
     tanh_if.cb.rst_n   <= 1'b0;
     repeat (2) @(tanh_if.cb); // Para que a_reset lo vea
 
-    $display("[COV] Fuera de rango: %0.1f%%   Casos extremos: %0.1f%%   Minimo 50 datos: %0.1f%%",
+    $display("[COV] Fuera de rango: %0.1f%%   Casos extremos: %0.1f%%   Minimo 70 datos: %0.1f%%",
              cov_fuera.get_coverage(), cov_extremos.get_coverage(), cov_datos.get_coverage());
 
     $display("DATOS ENVIADOS DESDE EL FICHERO: UPCASTING de la clase tanh_transaction (finaliza RANDOM)");
@@ -134,7 +134,7 @@ initial begin
     // Esperar a que salgan los ultimos resultados
     repeat (5) @(tanh_if.cb);
 
-    $display("[COV] Fuera de rango: %0.1f%%   Casos extremos: %0.1f%%   Minimo 50 datos: %0.1f%%",
+    $display("[COV] Fuera de rango: %0.1f%%   Casos extremos: %0.1f%%   Minimo 70 datos: %0.1f%%",
              cov_fuera.get_coverage(), cov_extremos.get_coverage(), cov_datos.get_coverage());
 
     checks_fichero = scb.checks - checks_antes;
@@ -156,7 +156,7 @@ initial begin
     // Finalizar simulacion
     total = NUM_DATOS + scb.expected_tbl.num() + $size(dirigidos);
     scb.report();
-    $display("[COV] Fuera de rango: %0.1f%%   Casos extremos: %0.1f%%   Minimo 50 datos: %0.1f%%",
+    $display("[COV] Fuera de rango: %0.1f%%   Casos extremos: %0.1f%%   Minimo 70 datos: %0.1f%%",
              cov_fuera.get_coverage(), cov_extremos.get_coverage(), cov_datos.get_coverage());
     if (checks_sva + errores_sva != total) begin
         $error("[TEST] Enviados %0d datos, pero solo se han comprobado %0d", total, checks_sva + errores_sva);

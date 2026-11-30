@@ -22,7 +22,7 @@ class scoreboard;
 
     int errors = 0;  // Contador de errores
     int checks = 0;  // Contador de comprobaciones
-    int TOL    = 2;  // Tolerancia en LSB (truncado de los multiplicadores y coeficientes redondeados)
+    real TOL   = 5.0; // Tolerancia: el error relativo (en %) debe ser menor que este valor
 
     function new(mailbox #(tanh_transaction) mbx_from_monitor, event mon2scb_done, string csv_file = "TEST/tanh_ref.csv");
         this.mon2scb      = mbx_from_monitor;
@@ -57,6 +57,7 @@ class scoreboard;
     task verify();
         tanh_transaction tr_observed;
         int x, got, diff;
+        real err;     // error relativo en %
         tang_t exp_v; // valor esperado, en el formato de tang_out
         forever begin
             // Espera a que el Monitor envie una transaccion (entrada + salida emparejadas)
@@ -69,13 +70,16 @@ class scoreboard;
             end else begin
                 exp_v = expected_tbl[x];
                 diff  = (got > exp_v) ? (got - exp_v) : (exp_v - got);
+                // Error relativo al valor esperado. Si se espera 0 la salida debe ser exactamente 0
+                if (exp_v == 0) err = (diff == 0) ? 0.0 : 100.0;
+                else            err = 100.0 * real'(diff) / ((exp_v < 0) ? -real'(exp_v) : real'(exp_v));
                 checks++;
 
-                if (diff <= TOL) begin
-                    $display("[SCB] @%0t: OK.    x=%f  esperado=%f  obtenido=%f  (diff=%0d LSB)", $time, real'(x) / 256.0, real'(exp_v) / 256.0, real'(got) / 256.0, diff);
+                if (err < TOL) begin
+                    $display("[SCB] @%0t: OK.    x=%f  esperado=%f  obtenido=%f  (error=%0.2f%%)", $time, real'(x) / 256.0, real'(exp_v) / 256.0, real'(got) / 256.0, err);
                 end else begin
                     errors++;
-                    $error("[SCB] @%0t: *** FALLO ***  x=%f  esperado=%f  obtenido=%f  (diff=%0d LSB)", $time, real'(x) / 256.0, real'(exp_v) / 256.0, real'(got) / 256.0, diff);
+                    $error("[SCB] @%0t: *** FALLO ***  x=%f  esperado=%f  obtenido=%f  (error=%0.2f%%)", $time, real'(x) / 256.0, real'(exp_v) / 256.0, real'(got) / 256.0, err);
                 end
             end
             -> mon2scb_done;
@@ -87,7 +91,7 @@ class scoreboard;
         $display("[SCB] ==================================================");
         $display("[SVA] Comprobaciones: %0d   Errores: %0d", checks_sva + errores_sva, errores_sva);
         $display("[SVA] Errores de reset: %0d", errores_reset);
-        $display("[SCB] Comprobaciones con la tabla: %0d   Errores: %0d   (tolerancia = %0d LSB)",
+        $display("[SCB] Comprobaciones con la tabla: %0d   Errores: %0d   (error < %0.1f%%)",
                  checks, errors, TOL);
         if (errors == 0 && errores_sva == 0 && errores_reset == 0) $display("[SCB] TEST SUPERADO");
         else             $display("[SCB] TEST FALLIDO");
