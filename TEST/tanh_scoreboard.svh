@@ -18,7 +18,7 @@ class scoreboard;
 
     // Control por fases, lo modifica el test
     fase_t fase      = DIRIGIDO; // Fase actual
-    bit    comprobar = 0;        // 1: compara con la tabla, 0: solo cobertura
+    bit    comprobar = 0;        // 1: compara con la tabla, 0: solo cobertura (los dirigidos los comprueban las aserciones)
     int    recibidos = 0;        // Datos recibidos, se comprueben o no
     tanh_coverage cov;
 
@@ -68,7 +68,7 @@ class scoreboard;
             cov.muestrear(fase, x);
 
             if (!comprobar) begin
-                $display("[SCB] @%0t: %s  x=%0d  tang_out=%0d (sin comprobar)", $time, fase.name(), x, tr_observed.tang_out);
+                $display("[SCB] @%0t: %s  x=%0d  tang_out=%0d (sin comparar con la tabla)", $time, fase.name(), x, tr_observed.tang_out);
             end else if (!expected_tbl.exists(x)) begin
                 $warning("[SCB] @%0t: Entrada x=%0d (%f) no esta en la tabla de referencia", $time, x, real'(x) / 256.0);
             end else begin

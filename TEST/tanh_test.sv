@@ -33,6 +33,16 @@ task cambiar_fase(fase_t f, bit comprobar);
     scb.comprobar = comprobar;
 endtask
 
+// Envia un dato y aplica el reset antes de que salga el resultado (no llega al scoreboard)
+task reset_en_calculo();
+    tr.data_in = 9'sd100;
+    drv.run(tr);
+    tanh_if.cb.rst_n <= 1'b0;
+    repeat (3) @(tanh_if.cb);
+    tanh_if.cb.rst_n <= 1'b1;
+    @(tanh_if.cb);
+endtask
+
 initial begin
     mon2scb = new(); // Mailbox para comunicar monitor y scoreboard
 
@@ -58,9 +68,15 @@ initial begin
     tr.we.rand_mode(0);
     tr.we = 1'b1;
 
-    // FASE 1: valores dirigidos (sin comprobar)
+    // FASE 1: valores dirigidos, los comprueba la asercion a_dato_valido (tanh_tb)
     cambiar_fase(DIRIGIDO, 0);
+    dirigidos_activos = 1;
     foreach (dirigidos[i]) enviar(dirigidos[i]);
+    repeat (5) @(tanh_if.cb);
+    dirigidos_activos = 0;
+
+    // Reset en medio de un calculo, lo comprueba la asercion a_reset (tanh_tb)
+    reset_en_calculo();
 
     // FASE 2: datos aleatorios (sin comprobar)
     cambiar_fase(ALEATORIO, 0);
@@ -78,8 +94,12 @@ initial begin
     repeat (5) @(tanh_if.cb);
 
     // Finalizar simulacion
+    scb.errors += errores_sva; // Los fallos de las aserciones tambien cuentan
     scb.report();
     scb.cov.report();
+    if (checks_sva != $size(dirigidos)) begin
+        $error("[TEST] Hay %0d dirigidos, pero solo %0d han cumplido a_dato_valido", $size(dirigidos), checks_sva);
+    end
     if (scb.checks != scb.expected_tbl.num()) begin
         $error("[TEST] El fichero tiene %0d datos, pero se han comprobado %0d", scb.expected_tbl.num(), scb.checks);
     end
