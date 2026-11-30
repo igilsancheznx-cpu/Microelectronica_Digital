@@ -12,8 +12,8 @@ class tanh_driver;
       $error("no se apunta a ningun handle");
       return;
     end
-    $display("");
-    $display("[Driver] @%0t: we = %d, data_in = %f", $time, tr.we, real'(tr.data_in) / 256.0);
+    //$display("");
+    //$display("[Driver] @%0t: we = %d, data_in = %f", $time, tr.we, real'(tr.data_in) / 256.0);
     vif.cb.data_in <= tr.data_in;
     vif.cb.we <= tr.we;
     @(vif.cb);

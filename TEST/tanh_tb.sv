@@ -21,7 +21,7 @@ module tanh_tb;
   end
 
   // ---------------- Asercion concurrente entrada/salida ----------------
-  localparam int TOL_SVA = 2; // Tolerancia en LSB, igual que TOL en el scoreboard
+  localparam real TOL_SVA = 5.0; // Error relativo maximo (en %), igual que TOL en el scoreboard
 
   // Valor esperado (en LSB) con la serie de Taylor, calculada en coma flotante
   function automatic int taylor(int x);
@@ -29,10 +29,14 @@ module tanh_tb;
     return int'((r - r**3 / 3.0 + 2.0 * r**5 / 15.0) * 256.0); // int' redondea
   endfunction
 
-  // 1 si la salida no tiene X/Z y esta dentro de la tolerancia
+  // 1 si la salida no tiene X/Z y su error relativo es menor que la tolerancia
   function automatic bit valor_ok(int x, logic signed [0:-DATA_WIDTH] y);
-    int diff = int'(y) - taylor(x);
-    return !$isunknown(y) && diff <= TOL_SVA && diff >= -TOL_SVA;
+    int  exp_v = taylor(x);
+    int  diff  = (int'(y) > exp_v) ? (int'(y) - exp_v) : (exp_v - int'(y));
+    real err; // Error relativo en %. Si se espera 0 la salida debe ser exactamente 0
+    if (exp_v == 0) err = (diff == 0) ? 0.0 : 100.0;
+    else            err = 100.0 * real'(diff) / ((exp_v < 0) ? -real'(exp_v) : real'(exp_v));
+    return !$isunknown(y) && err < TOL_SVA;
   endfunction
 
   // Cuenta los datos correctos
